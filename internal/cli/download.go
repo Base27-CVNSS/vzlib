@@ -136,7 +136,7 @@ func runDownload(m downloadModel, deliver deliveries, cmd *cobra.Command) error 
 	}
 	if !jsonOut {
 		lipgloss.Fprintln(os.Stdout)
-		lipgloss.Fprintf(os.Stdout, "%s Saved to: %s (%d bytes)\n",
+		lipgloss.Fprintf(os.Stdout, vi("%s Saved to: %s (%d bytes)\n"),
 			colorGreen(symbolSuccess),
 			colorGreen(path),
 			dm.savedSize,
@@ -212,7 +212,7 @@ func (m downloadModel) runPlain(status io.Writer) (downloadModel, error) {
 	defer stop()
 
 	// The title comes from the server; bookCell strips control sequences.
-	fmt.Fprintf(status, "Downloading: %s\n", bookCell(name))
+	fmt.Fprintf(status, vi("Downloading: %s\n"), bookCell(name))
 	progress := plainProgress{w: status}
 	result, err := m.client.DownloadWithContext(ctx, downloadURL, m.dir, progress.report)
 	if err != nil {
@@ -614,7 +614,7 @@ func (m downloadModel) completeView() tea.View {
 		status = colorRed(symbolError + " " + status)
 	}
 	if status == "" && len(lines) > visible {
-		status = fmt.Sprintf("Path lines %d–%d of %d", start+1, min(start+visible, len(lines)), len(lines))
+		status = fmt.Sprintf(vi("Path lines %d–%d of %d"), start+1, min(start+visible, len(lines)), len(lines))
 	}
 	bindings := []keys.Binding{uiKey("enter", "back")}
 	if len(m.completeActions()) > 1 {
@@ -661,17 +661,17 @@ func (m downloadModel) transferDetail() string {
 func (m downloadModel) viewContent() string {
 	switch m.state {
 	case stateFetching:
-		return fmt.Sprintf("  %s Looking up book %s…\n",
+		return fmt.Sprintf(vi("  %s Looking up book %s…\n"),
 			m.spinner.View(), colorCyan(m.id))
 	case stateDownloading, stateComplete, stateCancelled:
 		if m.state == stateDownloading && m.written == 0 {
-			return fmt.Sprintf("  %s Connecting to the download server…\n", m.spinner.View())
+			return fmt.Sprintf(vi("  %s Connecting to the download server…\n"), m.spinner.View())
 		}
 		bar := m.progress.View()
 		if m.state == stateComplete {
 			bar = m.progress.ViewAs(1.0)
 		}
-		out := fmt.Sprintf("  Downloading: %s\n  %s %s\n  %s\n",
+		out := fmt.Sprintf(vi("  Downloading: %s\n  %s %s\n  %s\n"),
 			m.bookName, bar, m.percentLabel(), colorFaint(m.transferDetail()))
 		if m.state == stateCancelled {
 			// Cancelling removes a partial file. Once every byte has arrived the

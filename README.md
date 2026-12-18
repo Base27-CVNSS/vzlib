@@ -1,233 +1,114 @@
-<div align="center">
+# VZLIB – Công cụ thư viện sách tiếng Việt
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark-theme.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/logo-light-theme.svg">
-  <img src="docs/logo-light-theme.svg" alt="zlib" width="260">
-</picture>
+<p align="center"><img src="docs/logo-light-theme.svg" alt="zlib" width="260"></p>
 
-A Z-Library CLI for you and your AI agents.
+Tiếng Việt | [English](README.en.md) | [简体中文](README.zh.md)
 
-<a href="go.mod"><img src="https://img.shields.io/github/go-mod/go-version/heartleo/zlib" alt="Go version" height="20"/></a> <a href="https://github.com/heartleo/zlib/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/heartleo/zlib/ci.yml" alt="CI" height="20"/></a> <a href="https://github.com/heartleo/zlib/releases/latest"><img src="https://img.shields.io/github/v/release/heartleo/zlib" alt="Release" height="20"/></a> <a href="https://github.com/heartleo/zlib/releases"><img src="https://img.shields.io/github/downloads/heartleo/zlib/total" alt="Downloads" height="20"/></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License" height="20"/></a>
+VZLIB là bản Việt hóa của [heartleo/zlib](https://github.com/heartleo/zlib), ứng dụng Go cung cấp CLI và giao diện tương tác trong terminal để quản lý sách điện tử. Các phần giao diện chính dùng tiếng Việt **không dấu**, phù hợp với CMD trên Windows. Chỉ sử dụng tài liệu mà bạn có quyền truy cập, lưu trữ hoặc chia sẻ.
 
-<a href="https://trendshift.io/repositories/135168?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-135168" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/135168" alt="heartleo%2Fzlib | Trendshift" width="250" height="55"/></a>
+## Tính năng
 
-English | [简体中文](README.zh.md)
+- Tìm kiếm theo tựa sách, tác giả, ISBN; lọc năm, ngôn ngữ, định dạng.
+- Duyệt sách đã lưu, đề xuất, sách phổ biến và lịch sử.
+- Xem thông tin tài khoản, hạn mức và quản lý thư mục.
+- Tra cứu, chỉnh sửa siêu dữ liệu và bìa sách; hỗ trợ Kindle, WeRead, OPDS.
+- Giao diện tương tác TUI, chủ đề màu, cấu hình, MCP cho AI Agent.
+- Giữ nguyên tên lệnh và tham số gốc cũng như cấu trúc JSON/MCP.
 
-[Install](#install) · [Quick start](#quick-start) · [Terminal interface](#terminal-interface) · [Commands](#commands) · [Agent setup](#agent-setup) · [Docs](#documentation)
+## Cài đặt bản Việt hóa từ mã nguồn
 
-</div>
+Cần Go đúng phiên bản ghi trong [go.mod](go.mod). Mở CMD tại thư mục mã nguồn.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/search.gif">
-  <source media="(prefers-color-scheme: light)" srcset="docs/search-light.gif">
-  <img src="docs/search.gif" width="100%" alt="Book search in the terminal">
-</picture>
-
-## Features
-
-🔍 **Search** — filter by year, language, and format; sort results\
-📚 **Browse** — favorites, recommendations, popular books, and download history\
-📥 **Download** — view book details, choose a download directory\
-📡 **OPDS support** — search, browse, and download books on [OPDS-compatible e-readers](docs/opds.md)\
-🖼️ **Covers** — show book [covers](docs/covers.md) in the terminal\
-🏷️ **Metadata** — look up and edit e-book [metadata](docs/metadata.md)\
-📖 **Send to Kindle** — deliver files to your [Kindle address](docs/kindle.md)\
-🌏 **Send to WeRead** — import books into your [WeRead](docs/weread.md) shelf\
-🕒 **Profile** — check your daily download quota\
-🎨 **Themes** — change the color theme\
-🌐 **Network** — check which mirrors work, trust [your own mirror](docs/configuration.md#your-own-mirrors), or use a proxy\
-🤖 **AI Agent Integration** — integrate with Claude Code and Codex through [Agent plugins](#agent-setup)
-
-## Install
-
-macOS / Linux with Homebrew:
-
-```bash
-brew install heartleo/tap/zlib-cli
+```bat
+go build -o zlib.exe ./cmd/zlib
+zlib.exe --help
 ```
 
-> [!IMPORTANT]
-> The Homebrew formula was renamed from `zlib` to **`zlib-cli`**.  
-> Use the command above. The installed command is still `zlib`.
+Đặt `VZLIB.cmd` cùng thư mục với `zlib.exe`. Bấm đúp vào `VZLIB.cmd` để mở CMD và chạy giao diện tương tác bằng tiếng Việt không dấu. Không cần chạy với quyền Administrator.
 
-macOS / Linux with the install script (installs to `/usr/local/bin`, may ask for `sudo`):
+Nếu chưa có kho mã nguồn, tải ZIP từ [GitHub VZLIB](https://github.com/Base27-CVNSS/vzlib) hoặc dùng Git:
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/heartleo/zlib/main/install.sh | sh
+```bat
+git clone https://github.com/Base27-CVNSS/vzlib.git
+cd vzlib
+go build -o zlib.exe ./cmd/zlib
+VZLIB.cmd
 ```
 
-Windows with winget:
+Trên macOS / Linux, có thể biên dịch bằng `go build -o zlib ./cmd/zlib` và chạy `./zlib tui`.
 
-```powershell
-winget install --id heartleo.zlib --exact
+## Sử dụng
+
+Tên lệnh không thay đổi để chương trình cũ không bị lỗi. Chạy `zlib --help` để xem tùy chọn hoặc `zlib tui` để mở giao diện terminal. Đăng nhập bằng tài khoản hợp lệ của bạn khi ứng dụng yêu cầu.
+
+| Nghiệp vụ | Lệnh |
+| --- | --- |
+| Trợ giúp | `zlib --help` |
+| Phiên bản | `zlib version` |
+| Giao diện tương tác | `zlib tui` |
+| Đăng nhập / đăng xuất | `zlib login` / `zlib logout` |
+| Tìm kiếm | `zlib search --help` |
+| Sách đã lưu | `zlib favorites` |
+| Gợi ý | `zlib recommended` |
+| Sách phổ biến | `zlib most-popular` |
+| Lịch sử | `zlib history` |
+| Tài khoản | `zlib profile` |
+| Thiết lập | `zlib config` |
+| Siêu dữ liệu sách | `zlib meta --help` |
+| Màu giao diện | `zlib theme` |
+| Hỗ trợ Kindle | `zlib kindle --help` |
+| Hỗ trợ WeRead | `zlib weread --help` |
+| MCP | `zlib mcp --help` |
+| OPDS | `zlib opds --help` |
+
+### Phím tắt TUI
+
+| Phím | Tác dụng |
+| --- | --- |
+| `/` | Mở danh sách lệnh |
+| Mũi tên lên/xuống | Di chuyển lựa chọn |
+| Mũi tên trái/phải | Chuyển trang |
+| `Enter` | Xác nhận |
+| `Ctrl+F` | Thay đổi tìm kiếm |
+| `Esc` | Quay lại |
+| `/quit` | Thoát |
+
+### Chuyển về tiếng Anh
+
+Trên CMD, chạy:
+
+```bat
+set VZLIB_LANG=en
+zlib.exe tui
 ```
 
-Or download a binary from [Releases](https://github.com/heartleo/zlib/releases/latest)
-and put it on your `PATH`. See [Installation](docs/installation.md) for Go
-installation, source builds, and upgrades.
+Dùng `set VZLIB_LANG=vi` để trở về tiếng Việt. Trình khởi chạy `VZLIB.cmd` luôn chọn tiếng Việt.
 
-## Quick start
+Lưu ý: tiêu đề sách, tên tác giả, tên tệp, dữ liệu JSON và thông báo gốc từ máy chủ được giữ nguyên. Một số màn hình nâng cao và thông báo của thư viện phụ thuộc vẫn dùng tiếng Anh trong đợt Việt hóa đầu tiên.
 
-You need a Z-Library account. First, find a domain reachable from your network:
+## Tài liệu kỹ thuật
 
-```sh
-zlib doctor
-```
+| Hướng dẫn | Nội dung |
+| --- | --- |
+| [Cài đặt](docs/installation.md) | Biên dịch, nâng cấp |
+| [CLI](docs/usage.md) | Tham số và cách sử dụng |
+| [TUI](docs/tui.md) | Các màn hình và phím tắt |
+| [Cấu hình](docs/configuration.md) | Thiết lập thư mục, mạng |
+| [Metadata](docs/metadata.md) | Tra cứu và chỉnh sửa thông tin |
+| [Bìa sách](docs/covers.md) | Hiển thị ảnh bìa |
+| [Chủ đề](docs/themes.md) | Màu giao diện |
+| [Kindle](docs/kindle.md) | Gửi tệp |
+| [WeRead](docs/weread.md) | Nhập tệp |
+| [MCP](docs/mcp.md) | Kết nối AI Agent |
+| [OPDS](docs/opds.md) | Danh mục |
+| [Xử lý lỗi](docs/troubleshooting.md) | Khắc phục sự cố |
 
-Log in with a domain from the results. Replace the example URL below with one
-from your results; enter your email and password in the prompt:
+Các tài liệu kỹ thuật chi tiết trong thư mục `docs/` giữ tiếng Anh theo quy định của dự án gốc.
 
-```sh
-zlib login --domain https://z-lib.gd
-zlib tui
-```
+## Bảo mật và giấy phép
 
-Press `/`, choose `/search`, enter a title, author, or ISBN, and press `Ctrl+S`.
-You can also type `/search dune` and press `Enter`. Select a book and press `Enter`
-to confirm the download.
+Không chia sẻ mật khẩu, cookie, khóa API hoặc tệp phiên đăng nhập khi báo lỗi. Gửi lỗi tại [Issues](https://github.com/Base27-CVNSS/vzlib/issues). Xem [chính sách bảo mật](.github/SECURITY.md).
 
-Downloads default to the current directory. You can choose another folder before
-downloading. Login is saved locally; subsequent sessions only need `zlib tui`.
+Mã nguồn gốc: [heartleo/zlib](https://github.com/heartleo/zlib). Giấy phép [MIT](LICENSE).
 
-If no domain works or login fails, see [Troubleshooting](docs/troubleshooting.md).
-Existing browser sessions can be [imported as cookies](docs/troubleshooting.md#login-returns-authorization-failed).
-
-## Terminal interface
-
-`zlib tui` opens one persistent shell. Every screen lists its keys at the bottom;
-these cover a first session:
-
-| Key            | Action                                                                       |
-| -------------- | ---------------------------------------------------------------------------- |
-| `/`            | Open the command list: search, favorites, history, profile, metadata, settings, themes |
-| `↑/↓` or `j/k` | Select a book                                                                |
-| `←/→`          | Previous or next page of results                                             |
-| `Enter`        | Download the selected book, after a confirmation                             |
-| `Ctrl+F`       | Change the query and filters of the current search                           |
-| `Esc`          | Go back                                                                      |
-| `/quit`        | Exit                                                                         |
-
-On a terminal with Kitty graphics or Sixel support, at least 100 columns by 20
-rows, the selected book's card shows its cover; other terminals show text only
-([Book covers](docs/covers.md)). `/meta` opens a file picker, then looks the
-chosen e-book up online and lets you review each field before writing it. It
-needs no login ([E-book metadata](docs/metadata.md)).
-
-Settings live under `/config` (network, downloads, search formats, metadata, Kindle, WeRead). See
-[Terminal interface](docs/tui.md) for every screen and key.
-
-## Commands
-
-Pass a query for table output, or add `--json` for scripts:
-
-```sh
-zlib search "dune" --ext epub
-zlib search "dune" --ext epub --json --count 10
-```
-
-| Task                             | Command                        |
-| -------------------------------- | ------------------------------ |
-| Browse favorites                 | `zlib favorites`               |
-| Browse recommendations           | `zlib recommended`             |
-| Browse popular books             | `zlib most-popular`            |
-| Browse download history          | `zlib history`                 |
-| Check account and quota          | `zlib profile`                 |
-| Send to [Kindle](docs/kindle.md) | `zlib kindle send ./book.epub` |
-| Send to [WeRead](docs/weread.md) | `zlib weread import ./book.epub` |
-| Show a file's [metadata](docs/metadata.md) | `zlib meta book.epub` |
-| Look up a file's metadata | `zlib meta book.epub --fetch` |
-| Edit a file's metadata | `zlib meta book.epub -t "Dune" -a "Frank Herbert" --rename` |
-
-To download, replace `id:hash` with a book's complete `id` from
-the results:
-
-```sh
-zlib download "id:hash"
-```
-
-Run `zlib <command> --help` for flags. [Usage](docs/usage.md) covers filters,
-pagination, and download options.
-
-## Agent setup
-
-Install the plugin, or register the MCP server (`zlib mcp`). The plugin brings
-the skills and the MCP server. If `zlib` is missing, the skills install it on
-first use; the MCP server needs it on `PATH`. Log in yourself with `zlib login`
-so your password stays out of chat.
-
-### Claude Code
-
-Plugin:
-
-```text
-/plugin marketplace add heartleo/zlib
-/plugin install zlib@zlib-plugin-cc
-```
-
-### Codex
-
-Plugin:
-
-```sh
-codex plugin marketplace add heartleo/zlib
-codex plugin add zlib@zlib
-```
-
-### Grok
-
-Plugin:
-
-```sh
-grok plugin marketplace add heartleo/zlib
-grok plugin install zlib --trust
-```
-
-### MCP server
-
-Register `zlib mcp` as a local stdio server. `zlib` must be on `PATH` and signed in:
-
-```sh
-# Claude Code
-claude mcp add -s user zlib -- zlib mcp
-
-# Codex
-codex mcp add zlib -- zlib mcp
-
-# Grok
-grok mcp add zlib -- zlib mcp
-```
-
-Add `--read-only` after `mcp` to hide download, history deletion, Kindle
-delivery, WeRead import and metadata editing. See [MCP server](docs/mcp.md) for other clients, flags, and tools.
-
-## Documentation
-
-| Guide                                      | Covers                                         |
-| ------------------------------------------ | ---------------------------------------------- |
-| [Installation](docs/installation.md)       | Install methods, source builds, `zlib update`  |
-| [Usage](docs/usage.md)                     | Search, downloads, favorites, history          |
-| [Terminal interface](docs/tui.md)          | Commands and keyboard controls                 |
-| [Book covers](docs/covers.md)              | Supported terminals, limits and cache          |
-| [E-book metadata](docs/metadata.md)        | Lookup sources, editing, renaming, formats     |
-| [Configuration](docs/configuration.md)     | Domains, proxies, folders, configuration paths |
-| [Themes](docs/themes.md)                   | Available palettes and preview controls        |
-| [Kindle](docs/kindle.md)                   | SMTP setup and delivery                        |
-| [WeRead](docs/weread.md)                   | QR login and imports into WeRead               |
-| [MCP server](docs/mcp.md)                  | Client setup, flags, and tools for `zlib mcp`  |
-| [OPDS catalog](docs/opds.md)               | Browse and download from an e-reader app       |
-| [Troubleshooting](docs/troubleshooting.md) | Login and network problems                     |
-
-Report bugs in [Issues](https://github.com/heartleo/zlib/issues) with your
-`zlib version`, OS, command, and error. Omit passwords, cookies, and session files.
-Report security vulnerabilities privately as described in [SECURITY.md](.github/SECURITY.md).
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=heartleo%2Fzlib&type=date&logscale=&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=heartleo/zlib&type=date&theme=dark&logscale&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=heartleo/zlib&type=date&logscale&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=heartleo/zlib&type=date&logscale&legend=top-left" />
- </picture>
-</a>
+**Chú ý:** các kênh cập nhật gốc như winget, Homebrew và `zlib update` có thể cài phiên bản upstream tiếng Anh; để giữ bản Việt hóa, hãy biên dịch từ mã của kho này.

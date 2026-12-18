@@ -65,7 +65,7 @@ var loginCmd = &cobra.Command{
 			if err != nil {
 				return fmt.Errorf("failed to import cookies: %w", err)
 			}
-			lipgloss.Fprintf(os.Stdout, "%s Imported %d cookies.\n", colorGreen(symbolSuccess), count)
+			lipgloss.Fprintf(os.Stdout, vi("%s Imported %d cookies.\n"), colorGreen(symbolSuccess), count)
 			reportPersistedDomain(cmd.OutOrStdout(), cmd.ErrOrStderr(), domain)
 			return nil
 		}
@@ -117,7 +117,7 @@ var loginCmd = &cobra.Command{
 			lipgloss.Fprintf(cmd.ErrOrStderr(), "Could not remember login email: %v\n", err)
 		}
 
-		lipgloss.Fprintf(os.Stdout, "%s Logged in successfully.\n", colorGreen(symbolSuccess))
+		lipgloss.Fprintf(os.Stdout, vi("%s Logged in successfully.\n"), colorGreen(symbolSuccess))
 		reportPersistedDomain(cmd.OutOrStdout(), cmd.ErrOrStderr(), c.Domain())
 		return nil
 	},

@@ -39,7 +39,7 @@ var historyCmd = &cobra.Command{
 			if jsonOut {
 				return printJSON(map[string]any{"success": true, "id": deleteID})
 			}
-			lipgloss.Fprintln(cmd.OutOrStdout(), "History entry deleted.")
+			lipgloss.Fprintln(cmd.OutOrStdout(), vi("History entry deleted."))
 			return nil
 		}
 
@@ -93,7 +93,7 @@ var historyCmd = &cobra.Command{
 		}
 
 		if len(result.Items) == 0 && !jsonOut && formatFilter == "" {
-			lipgloss.Fprintf(os.Stdout, "No download history found on page %d.\n", result.Page)
+			lipgloss.Fprintf(os.Stdout, vi("No download history found on page %d.\n"), result.Page)
 			return nil
 		}
 
@@ -101,7 +101,7 @@ var historyCmd = &cobra.Command{
 			return printJSON(result)
 		}
 
-		lipgloss.Fprintf(os.Stdout, "%s %s\n\n", colorBold("Download history page"), colorBold(fmt.Sprintf("%d", result.Page)))
+		lipgloss.Fprintf(os.Stdout, "%s %s\n\n", colorBold(vi("Download history page")), colorBold(fmt.Sprintf("%d", result.Page)))
 
 		rows := make([][]string, 0, len(result.Items))
 		for i, item := range result.Items {

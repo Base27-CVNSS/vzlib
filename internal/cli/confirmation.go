@@ -14,11 +14,11 @@ func confirmationDialog(background string, width, height int, title, name, id, n
 		height = 24
 	}
 	if width < 32 || height < 14 {
-		return fullScreenView(width, height, ansi.Truncate("Enlarge window; Esc cancels", max(1, width), "…")).Content
+		return fullScreenView(width, height, ansi.Truncate(vi("Enlarge window; Esc cancels"), max(1, width), "…")).Content
 	}
 	inner := min(52, width-6)
 	base := lipgloss.NewStyle().Foreground(currentTheme.Title).Background(currentTheme.Surface)
-	lines := []string{base.Bold(true).Render(title), "", ansi.Truncate(bookCell(name), inner, "…")}
+	lines := []string{base.Bold(true).Render(vi(title)), "", ansi.Truncate(bookCell(name), inner, "…")}
 	if id != "" {
 		lines = append(lines, ansi.Truncate("ID: "+id, inner, "…"))
 	}
@@ -26,8 +26,8 @@ func confirmationDialog(background string, width, height int, title, name, id, n
 		lines = append(lines, "", ansi.Truncate(bookCell(note), inner, "…"))
 	}
 	lines = append(lines, "",
-		lipgloss.JoinHorizontal(lipgloss.Top, renderActionButton("Cancel", !focused, false), base.Render("  "), renderActionButton(action, focused, danger)),
-		"", "←/→ select · Enter · Esc")
+		lipgloss.JoinHorizontal(lipgloss.Top, renderActionButton(vi("Cancel"), !focused, false), base.Render("  "), renderActionButton(action, focused, danger)),
+		"", "←/→ "+vi("select")+" · Enter · Esc")
 	content := strings.Join(lines, "\n")
 	dialog := base.Width(inner).Padding(1, 1).Border(lipgloss.RoundedBorder()).BorderForeground(currentTheme.Accent).Render(content)
 	x, y := max(0, (width-lipgloss.Width(dialog))/2), max(0, (height-lipgloss.Height(dialog))/2)

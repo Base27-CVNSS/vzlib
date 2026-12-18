@@ -63,7 +63,7 @@ func newSearchFilterForm(query string, opts *zlib.SearchOptions) searchFilterFor
 	m := searchFilterForm{width: 80, height: 24, picker: -1, query: query}
 	m.input = textinput.New()
 	m.input.Prompt = "> "
-	m.input.Placeholder = "Title, author, or ISBN"
+	m.input.Placeholder = vi("Title, author, or ISBN")
 	m.input.KeyMap.Paste.SetKeys("ctrl+v", "ctrl+shift+v", "shift+insert")
 	m.input.SetWidth(70)
 	if opts != nil {
@@ -87,10 +87,10 @@ func (m *searchFilterForm) startEdit() tea.Cmd {
 	m.editing = true
 	// Years are edited in place, inside the value column of their row.
 	m.input.Prompt = ""
-	m.input.Placeholder = "Any year"
+	m.input.Placeholder = vi("Any year")
 	if m.cursor == 0 {
 		m.input.Prompt = "> "
-		m.input.Placeholder = "Title, author, or ISBN"
+		m.input.Placeholder = vi("Title, author, or ISBN")
 	}
 	m.input.SetWidth(m.inputWidth())
 	m.input.SetValue([]string{m.query, m.yearFrom, m.yearTo}[m.cursor])
@@ -311,13 +311,13 @@ func (m searchFilterForm) View() tea.View {
 	}
 
 	// Query: a labelled prompt box, like a chat composer, when rows allow it.
-	queryLabel := label.Render("Query")
+	queryLabel := label.Render(vi("Query"))
 	if m.cursor == 0 {
-		queryLabel = focusLabel.Render("Query")
+		queryLabel = focusLabel.Render(vi("Query"))
 	}
 	prompt := value.Render("> " + m.query)
 	if m.query == "" {
-		prompt = muted.Render("> Title, author, or ISBN")
+		prompt = muted.Render(vi("> Title, author, or ISBN"))
 	}
 	if m.cursor == 0 && m.editing {
 		prompt = m.input.View()
@@ -338,11 +338,15 @@ func (m searchFilterForm) View() tea.View {
 	active := len(searchFilterChips(opts))
 	info := "none set"
 	if active > 0 {
-		info = fmt.Sprintf("%d active", active)
+		info = fmt.Sprintf(vi("%d active"), active)
 	}
-	body = append(body, "", sectionHeader("Filters", info, width))
+	body = append(body, "", sectionHeader(vi("Filters"), info, width))
 
 	row := func(field int, name, text string, unset bool) {
+		name = vi(name)
+		if unset {
+			text = vi(text)
+		}
 		focused := field == m.cursor
 		name = ansi.Truncate(name, searchLabelWidth-1, "…")
 		pad := strings.Repeat(" ", searchLabelWidth-ansi.StringWidth(name))
@@ -359,24 +363,24 @@ func (m searchFilterForm) View() tea.View {
 			add(field, ansi.Truncate("  "+label.Render(name)+pad+styled, width, "…"))
 		}
 	}
-	row(1, "Year from", cmp.Or(m.yearFrom, "Any"), m.yearFrom == "")
-	row(2, "Year to", cmp.Or(m.yearTo, "Any"), m.yearTo == "")
+	row(1, vi("Year from"), cmp.Or(m.yearFrom, vi("Any")), m.yearFrom == "")
+	row(2, vi("Year to"), cmp.Or(m.yearTo, vi("Any")), m.yearTo == "")
 	langs := make([]string, len(m.languages))
 	for i, v := range m.languages {
 		langs[i] = languageLabel(v)
 	}
-	row(3, "Languages", cmp.Or(strings.Join(langs, ", "), "Any"), len(langs) == 0)
+	row(3, vi("Languages"), cmp.Or(strings.Join(langs, ", "), vi("Any")), len(langs) == 0)
 	fmts := make([]string, len(m.extensions))
 	for i, v := range m.extensions {
 		fmts[i] = v.String()
 	}
-	row(4, "Formats", cmp.Or(strings.Join(fmts, ", "), "Any"), len(fmts) == 0)
+	row(4, vi("Formats"), cmp.Or(strings.Join(fmts, ", "), vi("Any")), len(fmts) == 0)
 	exact := "[ ]"
 	if m.exact {
 		exact = "[x]"
 	}
-	row(5, "Exact match", exact, !m.exact)
-	row(6, "Sort by", sortLabel(m.order), m.order == "")
+	row(5, vi("Exact match"), exact, !m.exact)
+	row(6, vi("Sort by"), sortLabel(m.order), m.order == "")
 	body = append(body, "")
 	add(7, renderActionButton("Search", m.cursor == 7, false))
 
@@ -387,7 +391,7 @@ func (m searchFilterForm) View() tea.View {
 		body = body[start : start+visible]
 	}
 	return screenView(m.width, m.height, "Search books", "Set filters, then search", strings.Join(body, "\n"),
-		ansi.Truncate(searchFieldHelp[m.cursor], max(1, m.width), "…"),
+		ansi.Truncate(vi(searchFieldHelp[m.cursor]), max(1, m.width), "…"),
 		uiKey("ctrl+s", "search"), uiKey("tab", "next"), uiKey("enter", "edit / select"), uiKey("esc", "back"))
 }
 
@@ -446,6 +450,7 @@ func (m searchFilterForm) fieldError(width int) []string {
 // sectionHeader follows Crush's section rule: a title, a line filling the
 // remaining width, then optional muted information.
 func sectionHeader(title, info string, width int) string {
+	title, info = vi(title), vi(info)
 	accent := lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true)
 	muted := lipgloss.NewStyle().Foreground(currentTheme.Muted)
 	line := width - ansi.StringWidth(title) - 1
@@ -453,7 +458,7 @@ func sectionHeader(title, info string, width int) string {
 		line -= ansi.StringWidth(info) + 1
 	}
 	if line < 2 {
-		return ansi.Truncate(accent.Render(title), width, "…")
+		return ansi.Truncate(accent.Render(vi(title)), width, "…")
 	}
 	out := accent.Render(title) + " " + muted.Render(strings.Repeat("─", line))
 	if info != "" {
@@ -472,7 +477,7 @@ func languageLabel(language zlib.Language) string {
 func sortLabel(order zlib.OrderOption) string {
 	for _, item := range searchSorts {
 		if item.value == order {
-			return item.label
+			return vi(item.label)
 		}
 	}
 	return string(order)
@@ -526,7 +531,7 @@ func (m searchFilterForm) pickerView() tea.View {
 		if m.picker == 3 && slices.Contains(m.languages, searchLanguages[i]) || m.picker == 4 && slices.Contains(m.extensions, searchFormats[i]) || m.picker == 6 && m.order == searchSorts[i].value {
 			mark = "[x] "
 		}
-		rows = append(rows, selectionRow(mark+options[i], i == m.choice, m.width))
+		rows = append(rows, selectionRow(mark+vi(options[i]), i == m.choice, m.width))
 	}
 	bindings := []keys.Binding{uiKey("↑/↓", "choose"), uiKey("space", "toggle"), uiKey("enter", "select"), uiKey("esc", "done")}
 	if m.picker == 6 {

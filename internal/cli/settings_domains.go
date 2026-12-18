@@ -457,7 +457,7 @@ func (m settingsModel) domainView(w, h int) tea.View {
 				checked++
 			}
 		}
-		status = fmt.Sprintf("%s Checking domains… %d of %d", m.spinner.View(), checked, len(m.domains))
+		status = fmt.Sprintf(vi("%s Checking domains… %d of %d"), m.spinner.View(), checked, len(m.domains))
 		if m.message != "" {
 			// The reply to a key pressed during the check, such as why a row
 			// cannot be removed, would otherwise never appear.

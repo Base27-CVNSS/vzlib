@@ -51,7 +51,7 @@ func newThemePicker(current, override string) themePickerModel {
 	names := selectableThemes()
 	search := textinput.New()
 	search.Prompt = "> "
-	search.Placeholder = "Type to filter themes..."
+	search.Placeholder = vi("Type to filter themes...")
 	search.SetWidth(77)
 	search.Focus()
 	m := themePickerModel{allNames: names, names: slices.Clone(names), search: search, current: current, override: override,
@@ -194,7 +194,7 @@ func (m themePickerModel) listView(width int) string {
 	end := min(len(m.names), start+rows)
 	lines := make([]string, 0, rows)
 	if len(m.names) == 0 {
-		lines = append(lines, lipgloss.NewStyle().Foreground(p.Muted).Background(p.Background).Width(width).Render("No matching themes"))
+		lines = append(lines, lipgloss.NewStyle().Foreground(p.Muted).Background(p.Background).Width(width).Render(vi("No matching themes")))
 	}
 	for i := start; i < end; i++ {
 		label := m.names[i]
@@ -288,7 +288,7 @@ func (m themePickerModel) View() tea.View {
 	} else {
 		body = m.listView(w) + "\n\n" + themePreview(p, w, 4, false)
 	}
-	status := fmt.Sprintf("%d/%d themes", m.cursor+1, len(m.names))
+	status := fmt.Sprintf(vi("%d/%d themes"), m.cursor+1, len(m.names))
 	if len(m.names) == 0 {
 		status = "No matching themes"
 	}
@@ -318,7 +318,7 @@ func (m themePickerModel) View() tea.View {
 	if w >= 90 {
 		bindings = append(bindings, themePickerKeys.pageUp, themePickerKeys.first)
 	}
-	content := accent.Render("Theme") + "\n" + muted.Render(ansi.Truncate(detail, w, "…")) + "\n" + m.search.View() + "\n" + body
+	content := accent.Render(vi("Theme")) + "\n" + muted.Render(ansi.Truncate(detail, w, "…")) + "\n" + m.search.View() + "\n" + body
 	lines := strings.Split(content, "\n")
 	for len(lines) < h-3 {
 		lines = append(lines, "")

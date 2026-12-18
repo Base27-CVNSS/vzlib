@@ -458,7 +458,7 @@ func (m metaPageModel) prepareSources(width int) []string {
 	if len(m.draft) == 0 {
 		return nil
 	}
-	lines := []string{sectionHeader("Sources", "", width)}
+	lines := []string{sectionHeader(vi("Sources"), "", width)}
 	for i, c := range m.draft {
 		box := "[ ]"
 		if c.enabled {

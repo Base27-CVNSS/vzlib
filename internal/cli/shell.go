@@ -95,7 +95,7 @@ func (m *shellModel) setSuccess(message string) { m.notify(noticeSuccess, messag
 func (m *shellModel) setError(message string) { m.notify(noticeError, message) }
 
 func (m *shellModel) notify(tone noticeTone, message string) {
-	m.status = message
+	m.status = vi(message)
 	m.noticeTone = tone
 	m.noticeVersion++
 }
@@ -123,7 +123,7 @@ var shellCommands = []shellCommand{
 func newShellModel() shellModel {
 	input := textinput.New()
 	input.Prompt = "> "
-	input.Placeholder = "Filter commands"
+	input.Placeholder = vi("Filter commands")
 	input.Focus()
 	session, _ := config.LoadSession()
 	return shellModel{input: input, width: 80, height: 24, typing: true, signedIn: len(session.Cookies) > 0}
@@ -424,7 +424,7 @@ func (m shellModel) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				if pending != "" {
 					m.input.SetValue(pending)
 					m.input.CursorEnd()
-					m.setNotice("Press Enter to continue.")
+					m.setNotice(vi("Press Enter to continue."))
 				}
 				return m, nil
 			}
@@ -638,7 +638,7 @@ func (m *shellModel) dispatch(value string) tea.Cmd {
 		}
 	}
 	if !known {
-		m.setError("Unknown command: /" + name)
+		m.setError(vi("Unknown command: /") + name)
 		return nil
 	}
 	if name == "quit" {
@@ -671,11 +671,11 @@ func (m *shellModel) dispatch(value string) tea.Cmd {
 		if !m.signedIn {
 			removed, err := clearSavedSession()
 			if err != nil {
-				m.setError("Could not log out: " + err.Error())
+				m.setError(vi("Could not log out: ") + err.Error())
 			} else if removed {
-				m.setSuccess("Logged out")
+				m.setSuccess(vi("Logged out"))
 			} else {
-				m.setNotice("Not logged in")
+				m.setNotice(vi("Not logged in"))
 			}
 			return nil
 		}
@@ -723,7 +723,7 @@ func (m *shellModel) dispatch(value string) tea.Cmd {
 		if m.signedIn {
 			m.setError(shellErrorText(err))
 		} else {
-			m.setNotice("Sign in to continue. Press Enter to sign in.")
+			m.setNotice(vi("Sign in to continue. Press Enter to sign in."))
 		}
 		return nil
 	}
@@ -816,7 +816,7 @@ func (m *shellModel) completed() tea.Cmd {
 		m.home()
 		if resume == "/login" && loginDomainMissing() {
 			// Backed out without choosing: asking again would trap the user.
-			m.setNotice("No domain chosen. Use /login to pick one.")
+			m.setNotice(vi("No domain chosen. Use /login to pick one."))
 			return nil
 		}
 		return m.dispatch(resume)
@@ -892,7 +892,7 @@ func (m *shellModel) completed() tea.Cmd {
 		} else if page.state == stateCancelled {
 			m.deliveryReturn = nil
 			m.restore()
-			m.setNotice("Download cancelled")
+			m.setNotice(vi("Download cancelled"))
 		} else if page.sendToKindle {
 			autoKindle := page.autoKindle
 			page.autoKindle = false
@@ -957,7 +957,7 @@ func (m *shellModel) completed() tea.Cmd {
 			if err := saveTheme(name); err != nil {
 				m.setError(err.Error())
 			} else {
-				m.setSuccess("Theme saved: " + name)
+				m.setSuccess(vi("Theme saved: ") + name)
 			}
 			resolveTheme()
 		}
@@ -1027,7 +1027,7 @@ func (m *shellModel) completed() tea.Cmd {
 				_, err := clearSavedSession()
 				if err != nil {
 					m.restore()
-					m.setError("Could not log out: " + err.Error())
+					m.setError(vi("Could not log out: ") + err.Error())
 					return nil
 				}
 				m.signedIn = false
@@ -1107,7 +1107,7 @@ func shellLogin(ctx context.Context, fields []formField) shellText {
 
 func (m shellModel) View() tea.View {
 	if m.kind == "login-wait" {
-		return screenView(m.width, m.height, "Log in", "", m.spinner.View()+" Signing in…", "", uiKey("esc", "cancel"))
+		return screenView(m.width, m.height, "Log in", "", m.spinner.View()+" "+vi("Signing in…"), "", uiKey("esc", "cancel"))
 	}
 	if m.paletteOpen() {
 		base := m.commandDialogView()

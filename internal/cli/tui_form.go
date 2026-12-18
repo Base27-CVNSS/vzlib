@@ -160,7 +160,7 @@ func (m formModel) View() tea.View {
 				lines = append(lines, selectionRow(mark+f.options[i], i == m.optionCursor, m.width))
 			}
 			body = strings.Join(lines, "\n")
-			return screenView(m.width, m.height, m.title+" / "+f.label, "No selection includes all formats", body, m.message, uiKey("esc", "back"), uiKey("space", "toggle"), uiKey("enter", "done"), uiKey("↑/↓", "select"))
+			return screenView(m.width, m.height, vi(m.title)+" / "+vi(f.label), "No selection includes all formats", body, m.message, uiKey("esc", "back"), uiKey("space", "toggle"), uiKey("enter", "done"), uiKey("↑/↓", "select"))
 		}
 		return screenView(m.width, m.height, m.title+" / "+f.label, f.hint, body, m.message, uiKey("esc", "cancel edit"), uiKey("enter", "apply"), uiKey("tab", "next"), uiKey("ctrl+v", "paste"))
 	}
@@ -184,7 +184,7 @@ func (m formModel) View() tea.View {
 			if value == "" {
 				value = "Not set"
 			}
-			label = f.label + "  " + value
+			label = vi(f.label) + "  " + value
 		}
 		if i == len(m.fields) {
 			lines = append(lines, renderActionButton(label, i == m.cursor, false))
@@ -193,7 +193,7 @@ func (m formModel) View() tea.View {
 		}
 	}
 	if m.cursor < len(m.fields) {
-		lines = append(lines, "", m.fields[m.cursor].hint)
+		lines = append(lines, "", vi(m.fields[m.cursor].hint))
 	}
 	return screenView(m.width, m.height, m.title, "", strings.Join(lines, "\n"), m.message, uiKey("esc", "cancel"), uiKey("enter", "open"), uiKey("ctrl+s", strings.ToLower(m.action)), uiKey("↑/↓", "select"))
 }
