@@ -441,7 +441,7 @@ func printMetadata(out io.Writer, format ebookmeta.Format, m *ebookmeta.Metadata
 		lipgloss.Fprintln(out, line)
 	}
 	if m.Description != "" {
-		lipgloss.Fprintln(out, colorFaint("Description"))
+		lipgloss.Fprintln(out, colorFaint(vi("Description")))
 		for line := range strings.SplitSeq(safeText(m.Description), "\n") {
 			lipgloss.Fprintln(out, "  "+line)
 		}

@@ -366,7 +366,7 @@ func (m searchSelectModel) View() tea.View {
 	if m.err != nil {
 		title := m.feedTitle
 		if title == "" {
-			title = "Search: " + bookCell(m.query)
+			title = vi("Search: ") + bookCell(m.query)
 		}
 		resume, _ := m.domainSwitchRequest()
 		canSwitch := offersDomainSwitch(m.err, m.inShell, resume)
@@ -375,7 +375,7 @@ func (m searchSelectModel) View() tea.View {
 			if m.inShell {
 				searchKey = "ctrl+f"
 			}
-			body, subtitle, bindings := loadErrorView(m.err, m.width, canSwitch, fmt.Sprintf("Could not load page %d", m.retryPage),
+			body, subtitle, bindings := loadErrorView(m.err, m.width, canSwitch, fmt.Sprintf(vi("Could not load page %d"), m.retryPage),
 				uiKey("r", "retry"), uiKey(searchKey, "search"), uiKey("esc", "back"))
 			status := "Retry or change the search"
 			if subtitle == "Connection problem" {
@@ -398,11 +398,11 @@ func (m searchSelectModel) View() tea.View {
 func (m searchSelectModel) listView() tea.View {
 	if m.feed == nil && m.feedPage == nil {
 		list := m
-		list.feedTitle = "Search: " + bookCell(m.query)
+		list.feedTitle = vi("Search: ") + bookCell(m.query)
 		chips := searchFilterChips(m.opts)
 		muted := lipgloss.NewStyle().Foreground(currentTheme.Muted)
 		if m.state == searchStateLoading {
-			body := []string{"  " + m.spinner.View() + muted.Render("Searching…")}
+			body := []string{"  " + m.spinner.View() + muted.Render(vi("Searching…"))}
 			if len(chips) > 0 {
 				body = append(body, "")
 				body = append(body, wrapIndented(strings.Join(chips, " · "), m.width, "  ", muted)...)
@@ -417,11 +417,11 @@ func (m searchSelectModel) listView() tea.View {
 				searchKey = "Ctrl+F"
 				exitLabel = "back"
 			}
-			body := wrapIndented("No books found for this search.", m.width, "  ", lipgloss.NewStyle().Foreground(currentTheme.Title))
-			hint := "Try another title, author, or ISBN."
+			body := wrapIndented(vi("No books found for this search."), m.width, "  ", lipgloss.NewStyle().Foreground(currentTheme.Title))
+			hint := vi("Try another title, author, or ISBN.")
 			if len(chips) > 0 {
 				body = append(body, wrapIndented("Filters: "+strings.Join(chips, " · "), m.width, "  ", muted)...)
-				hint = "Try another title, author, or ISBN, or loosen the filters."
+				hint = vi("Try another title, author, or ISBN, or loosen the filters.")
 			}
 			body = append(body, "")
 			body = append(body, wrapIndented(hint, m.width, "  ", muted)...)

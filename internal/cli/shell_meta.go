@@ -30,7 +30,7 @@ func (m *shellModel) openMeta(arg string) tea.Cmd {
 	path := strings.TrimSpace(arg)
 	if strings.HasPrefix(path, "\"") {
 		if !strings.HasSuffix(path, "\"") || len(path) < 2 {
-			m.setError("Close the quoted file path")
+			m.setError(vi("Close the quoted file path"))
 			return nil
 		}
 		path = path[1 : len(path)-1]
@@ -40,7 +40,7 @@ func (m *shellModel) openMeta(arg string) tea.Cmd {
 		return nil
 	}
 	if info, err := os.Stat(path); err != nil || info.IsDir() {
-		m.setError("File not found: " + path)
+		m.setError(vi("File not found: ") + path)
 		return nil
 	}
 	return m.openMetaFile(path)

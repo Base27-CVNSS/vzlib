@@ -19,11 +19,11 @@ func (m shellModel) commandDialogView() tea.View {
 	items := m.matches()
 	selected := min(max(0, m.selection), max(0, len(items)-1))
 	if width < 32 || height < 12 {
-		row := "No matching commands"
+		row := vi("No matching commands")
 		if len(items) > 0 {
 			row = "> /" + items[selected].name
 		}
-		return fullScreenView(width, height, "Commands\n"+m.input.View()+"\n"+row+"\nEsc close")
+		return fullScreenView(width, height, vi("Commands")+"\n"+m.input.View()+"\n"+row+"\nEsc "+vi("close"))
 	}
 
 	background := m
@@ -46,12 +46,12 @@ func (m shellModel) commandDialogView() tea.View {
 	}
 	end := min(len(items), start+rows)
 	lines := []string{
-		lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true).Render("Commands"),
+		lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true).Render(vi("Commands")),
 		input.View(),
 		"",
 	}
 	if len(items) == 0 {
-		lines = append(lines, lipgloss.NewStyle().Foreground(currentTheme.Muted).Render("  No matching commands"))
+		lines = append(lines, lipgloss.NewStyle().Foreground(currentTheme.Muted).Render(vi("  No matching commands")))
 	}
 	for i := start; i < end; i++ {
 		name := "/" + items[i].name
@@ -69,7 +69,7 @@ func (m shellModel) commandDialogView() tea.View {
 			if i == selected {
 				detail = detail.Foreground(currentTheme.Surface).Background(currentTheme.Accent)
 			}
-			lines = append(lines, detail.Render(ansi.Truncate("  "+items[i].description, text, "…")))
+			lines = append(lines, detail.Render(ansi.Truncate("  "+vi(items[i].description), text, "…")))
 		} else {
 			lines = append(lines, style.Render(ansi.Truncate(prefix+name, text, "…")))
 		}

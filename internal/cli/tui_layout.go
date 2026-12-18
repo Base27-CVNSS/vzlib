@@ -32,16 +32,16 @@ func screenView(width, height int, title, subtitle, body, status string, binding
 	h.Styles.ShortKey = lipgloss.NewStyle().Foreground(currentTheme.Accent)
 	h.Styles.ShortDesc = muted
 	footer := h.ShortHelpView(bindings)
-	lines := []string{lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true).Render(title), muted.Render(subtitle), ""}
+	lines := []string{lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true).Render(vi(title)), muted.Render(vi(subtitle)), ""}
 	available := max(0, height-6)
 	bodyLines := strings.Split(body, "\n")
 	lines = append(lines, bodyLines[:min(len(bodyLines), available)]...)
 	for len(lines) < height-3 {
 		lines = append(lines, "")
 	}
-	lines = append(lines, muted.Render(status), "", footer)
+	lines = append(lines, muted.Render(vi(status)), "", footer)
 	if height < 7 {
-		lines = []string{title, "Enlarge terminal", footer}
+		lines = []string{vi(title), vi("Enlarge terminal"), footer}
 		lines = lines[:min(height, len(lines))]
 	}
 	return fullScreenView(width, height, strings.Join(lines, "\n"))
@@ -67,11 +67,11 @@ func tightScreenView(width, height int, title, subtitle string, body []string, s
 	h.Styles.ShortDesc = muted
 	footer := h.ShortHelpView(bindings)
 	if height < 5 {
-		return fullScreenView(width, height, strings.Join([]string{title, "Enlarge terminal", footer}[:min(height, 3)], "\n"))
+		return fullScreenView(width, height, strings.Join([]string{vi(title), vi("Enlarge terminal"), footer}[:min(height, 3)], "\n"))
 	}
 	avail := height - 4
 	body = body[:min(len(body), avail)]
-	lines := []string{lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true).Render(title), muted.Render(subtitle)}
+	lines := []string{lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true).Render(vi(title)), muted.Render(vi(subtitle))}
 	if avail-len(body) >= 1 {
 		lines = append(lines, "")
 	}
@@ -121,7 +121,7 @@ func themedView(content string) tea.View {
 }
 
 func uiKey(key, label string) keys.Binding {
-	return keys.NewBinding(keys.WithKeys(key), keys.WithHelp(key, label))
+	return keys.NewBinding(keys.WithKeys(key), keys.WithHelp(key, vi(label)))
 }
 
 // actionButtonRows renders borderless actions and wraps them on narrow screens.
@@ -135,7 +135,7 @@ func renderActionButton(label string, focused, danger bool) string {
 		}
 		style = style.Foreground(currentTheme.Surface).Background(background).Bold(true)
 	}
-	return style.Render(label)
+	return style.Render(vi(label))
 }
 
 func actionButtonRows(actions []string, focused, width int) []string {

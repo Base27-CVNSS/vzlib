@@ -23,7 +23,7 @@ func newInlineForm(title, action string, fields []formField) inlineForm {
 	for i, f := range fields {
 		input := textinput.New()
 		input.Prompt = "> "
-		input.Placeholder = f.hint
+		input.Placeholder = vi(f.hint)
 		input.KeyMap.Paste.SetKeys("ctrl+v", "ctrl+shift+v", "shift+insert")
 		input.SetWidth(60)
 		if f.secret {
@@ -39,7 +39,7 @@ func newInlineForm(title, action string, fields []formField) inlineForm {
 		for _, option := range f.options {
 			options = append(options, huh.NewOption(option, option))
 		}
-		choice := huh.NewMultiSelect[string]().Title(f.label).Description(f.hint).
+		choice := huh.NewMultiSelect[string]().Title(vi(f.label)).Description(vi(f.hint)).
 			Filterable(false).Options(options...).Value(&m.fields[i].selected).
 			Width(76).Height(len(options) + 2)
 		choice.WithTheme(huh.ThemeFunc(func(dark bool) *huh.Styles {
@@ -150,7 +150,7 @@ func (m inlineForm) View() tea.View {
 	var lines []string
 	for i, f := range m.fields {
 		if len(f.options) == 0 {
-			lines = append(lines, f.label, m.inputs[i].View())
+			lines = append(lines, vi(f.label), m.inputs[i].View())
 		} else {
 			lines = append(lines, m.choices[i].View())
 		}

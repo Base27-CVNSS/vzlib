@@ -240,7 +240,7 @@ func (m doctorPageModel) View() tea.View {
 	if m.loading {
 		// One animation for the whole check; available domains appear above it
 		// the moment they answer.
-		progress := fmt.Sprintf("%s Checking domains… %d of %d", m.spinner.View(), m.checked, len(m.candidates))
+		progress := fmt.Sprintf(vi("%s Checking domains… %d of %d"), m.spinner.View(), m.checked, len(m.candidates))
 		if len(m.list.Items()) == 0 {
 			return screenView(m.width, m.height, "Doctor", "", "  "+progress, "", uiKey("esc", "back"))
 		}

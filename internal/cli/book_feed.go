@@ -63,12 +63,12 @@ func newBookFeedCommand(name, description, summary string, load func(*zlib.Clien
 				return printJSON(downloadableBooks(books))
 			}
 			if len(books) == 0 {
-				lipgloss.Fprintln(cmd.OutOrStdout(), "No books found.")
+				lipgloss.Fprintln(cmd.OutOrStdout(), vi("No books found."))
 				return nil
 			}
-			lipgloss.Fprintf(cmd.OutOrStdout(), "%s · %d books\n\n", strings.TrimPrefix(summary, "Browse "), len(books))
+			lipgloss.Fprintf(cmd.OutOrStdout(), "%s · %d books\n\n", vi(strings.TrimPrefix(summary, "Browse ")), len(books))
 			printBookTable(cmd.OutOrStdout(), books)
-			lipgloss.Fprintln(cmd.OutOrStdout(), "Use --json for full titles and metadata.")
+			lipgloss.Fprintln(cmd.OutOrStdout(), vi("Use --json for full titles and metadata."))
 			return nil
 		},
 	}

@@ -148,11 +148,11 @@ func (m downloadDirectoryModel) dialogView(background string) tea.View {
 	base := lipgloss.NewStyle().Foreground(currentTheme.Title).Background(currentTheme.Surface)
 	muted := lipgloss.NewStyle().Foreground(currentTheme.Muted).Background(currentTheme.Surface)
 	dir, _ := filepath.Abs(m.dir)
-	lines := []string{base.Bold(true).Render("Save to"), muted.Render("For this download"), "", muted.Render("Folder"), ansi.Truncate(bookCell(dir), inner-4, "…"), ""}
+	lines := []string{base.Bold(true).Render(vi("Save to")), muted.Render(vi("For this download")), "", muted.Render(vi("Folder")), ansi.Truncate(bookCell(dir), inner-4, "…"), ""}
 	controls := "↑/↓ select · Enter continue · Esc use this folder"
 	if m.picker.page == "browse" {
-		lines[0] = base.Bold(true).Render("Choose a folder")
-		lines[3] = muted.Render("Current folder")
+		lines[0] = base.Bold(true).Render(vi("Choose a folder"))
+		lines[3] = muted.Render(vi("Current folder"))
 		lines[4] = ansi.Truncate(bookCell(m.picker.directory), inner-4, "…")
 		rows := m.picker.rows()
 		visible := h - 12
@@ -166,7 +166,7 @@ func (m downloadDirectoryModel) dialogView(background string) tea.View {
 		}
 		controls = "↑/↓ select · Enter open · Space use folder · Esc back"
 	} else if m.editing {
-		lines[0] = base.Bold(true).Render("Choose another folder")
+		lines[0] = base.Bold(true).Render(vi("Choose another folder"))
 		lines = append(lines, ansi.Truncate(m.picker.input.View(), inner, "…"))
 		controls = "Enter download here · Ctrl+B browse · Esc back"
 	} else {

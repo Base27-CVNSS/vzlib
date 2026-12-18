@@ -78,13 +78,13 @@ var searchCmd = &cobra.Command{
 		}
 
 		if len(result.Books) == 0 {
-			lipgloss.Fprintf(os.Stdout, "%s No results found for %q\n", colorRed(symbolError), query)
+			lipgloss.Fprintf(os.Stdout, vi("%s No results found for %q\n"), colorRed(symbolError), query)
 			return nil
 		}
 
-		lipgloss.Fprintf(os.Stdout, "%s Found %s · Page %d / %d\n\n",
+		lipgloss.Fprintf(os.Stdout, vi("%s Found %s · Page %d / %d\n\n"),
 			colorGreen(symbolSuccess),
-			colorBold(fmt.Sprintf("%d results", len(result.Books))),
+			colorBold(fmt.Sprintf(vi("%d results"), len(result.Books))),
 			result.Page, result.TotalPages,
 		)
 

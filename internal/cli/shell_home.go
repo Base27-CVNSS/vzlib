@@ -112,7 +112,7 @@ func homeShortcutCell(shortcut homeShortcut, width int) string {
 		return ansi.Truncate(styled, width, "…")
 	}
 	gap := strings.Repeat(" ", max(2, 16-ansi.StringWidth(name)))
-	label := lipgloss.NewStyle().Foreground(currentTheme.Muted).Render(shortcut.label)
+	label := lipgloss.NewStyle().Foreground(currentTheme.Muted).Render(vi(shortcut.label))
 	return ansi.Truncate(styled+gap+label, width, "…")
 }
 
@@ -153,7 +153,7 @@ func (m shellModel) homeView(available int) string {
 	rows := homeLogo(m.width, available)
 	if !m.signedIn {
 		if available-len(rows) >= 3 {
-			rows = append(rows, "", lipgloss.NewStyle().Foreground(currentTheme.Title).Bold(true).Render("Sign in to Z-Library"))
+			rows = append(rows, "", lipgloss.NewStyle().Foreground(currentTheme.Title).Bold(true).Render(vi("Sign in to Z-Library")))
 		}
 		if available-len(rows) >= 3 {
 			rows = append(rows, "")
@@ -162,7 +162,7 @@ func (m shellModel) homeView(available int) string {
 			rows = append(rows, renderActionButton("Log in", true, false))
 		}
 		if len(rows) < available {
-			rows = append(rows, lipgloss.NewStyle().Foreground(currentTheme.Muted).Render("Email and password"))
+			rows = append(rows, lipgloss.NewStyle().Foreground(currentTheme.Muted).Render(vi("Email and password")))
 		}
 	} else if !strings.HasPrefix(m.input.Value(), "/") && available-len(rows) >= 4 {
 		shortcuts := m.homeShortcutRows()

@@ -32,13 +32,13 @@ func (m *shellModel) openWeRead(arg string) tea.Cmd {
 	path := strings.TrimSpace(raw)
 	if strings.HasPrefix(path, "\"") {
 		if !strings.HasSuffix(path, "\"") || len(path) < 2 {
-			m.setError("Close the quoted file path")
+			m.setError(vi("Close the quoted file path"))
 			return nil
 		}
 		path = path[1 : len(path)-1]
 	}
 	if info, err := os.Stat(path); err != nil || info.IsDir() {
-		m.setError("File not found: " + path)
+		m.setError(vi("File not found: ") + path)
 		return nil
 	}
 	if !weread.SupportedFormat(path) {

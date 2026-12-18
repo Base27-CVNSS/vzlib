@@ -56,9 +56,9 @@ func (m searchSelectModel) feedView() string {
 // a page count, so lists never claim a total number of books.
 func pageLabel(page, totalPages int) string {
 	if totalPages > 0 {
-		return fmt.Sprintf("Page %d of %d", page, totalPages)
+		return fmt.Sprintf(vi("Page %d of %d"), page, totalPages)
 	}
-	return fmt.Sprintf("Page %d", page)
+	return fmt.Sprintf(vi("Page %d"), page)
 }
 
 // positionLabel names the selected row within the loaded page, e.g. "Book 5 of
@@ -69,7 +69,7 @@ func (m searchSelectModel) positionLabel() string {
 	if len(m.books) == 0 {
 		return ""
 	}
-	return fmt.Sprintf("Book %d of %d", min(max(0, m.cursor), len(m.books)-1)+1, len(m.books))
+	return fmt.Sprintf(vi("Book %d of %d"), min(max(0, m.cursor), len(m.books)-1)+1, len(m.books))
 }
 
 // joinStatus joins the non-empty parts of a list status line.
@@ -96,16 +96,16 @@ func (m searchSelectModel) feedViewWith(column, empty, status, navigation string
 	}
 	accent := lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true)
 	muted := lipgloss.NewStyle().Foreground(currentTheme.Muted)
-	title := strings.TrimPrefix(m.feedTitle, "Browse ")
+	title := vi(strings.TrimPrefix(m.feedTitle, "Browse "))
 	if title != "" {
 		title = strings.ToUpper(title[:1]) + title[1:]
 	}
-	lines := []string{accent.Render(title), muted.Render(status)}
+	lines := []string{accent.Render(vi(title)), muted.Render(status)}
 	if m.state == searchStateLoading {
 		return strings.Join(append([]string{accent.Render(title), ""},
 			m.spinner.View(),
 			"",
-			muted.Render(m.exitHint())), "\n")
+			muted.Render(vi(m.exitHint()))), "\n")
 	}
 	if len(m.books) == 0 {
 		help := navigation + m.exitHint()
@@ -162,7 +162,7 @@ func (m searchSelectModel) feedViewWith(column, empty, status, navigation string
 		}
 		return s + strings.Repeat(" ", max(0, width-ansi.StringWidth(s)))
 	}
-	lines = append(lines, muted.Render(row("#", "Title", column)))
+	lines = append(lines, muted.Render(row("#", vi("Title"), vi(column))))
 	for i := start; i < end; i++ {
 		book := m.books[i]
 		s := row(fmt.Sprint(i+1), book.Name, strings.Join(book.Authors, ", "))

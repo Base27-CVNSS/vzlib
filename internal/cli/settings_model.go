@@ -346,7 +346,7 @@ func (m *settingsModel) edit(key string) tea.Cmd {
 	} else if key == wereadProxyEnv {
 		m.input.Placeholder = "http://host:port or direct"
 	} else if isSecretSetting(key) {
-		m.input.Placeholder = "Paste a key"
+		m.input.Placeholder = vi("Paste a key")
 	}
 	m.input.SetWidth(max(1, min(56, m.width-ansi.StringWidth(m.input.Prompt)-4)))
 	m.input.EchoMode = textinput.EchoNormal
@@ -914,7 +914,7 @@ func (m settingsModel) settingRows(width, available int) []string {
 			if i > 0 {
 				lines = append(lines, "")
 			}
-			lines = append(lines, section.Render("  "+group))
+			lines = append(lines, section.Render("  "+vi(group)))
 		}
 		label := settingLabels[key]
 		v := m.value(key)
@@ -962,14 +962,14 @@ func (m settingsModel) settingsListView(width, height int, title string) tea.Vie
 		enter = "open"
 	}
 	footer := helpModel.ShortHelpView([]keys.Binding{uiKey("esc", "back"), uiKey("enter", enter), uiKey("↑/↓", "select")})
-	lines := []string{lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true).Render(title), ""}
+	lines := []string{lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true).Render(vi(title)), ""}
 	reserved := 1
 	if m.message != "" || m.selectedSetting().Override != "" {
 		reserved = 2
 	}
 	lines = append(lines, m.settingRows(width, max(1, height-3-reserved))...)
 	if m.message != "" {
-		lines = append(lines, lipgloss.NewStyle().Foreground(currentTheme.Muted).Render(m.message))
+		lines = append(lines, lipgloss.NewStyle().Foreground(currentTheme.Muted).Render(vi(m.message)))
 	} else if override := m.selectedSetting().Override; override != "" {
 		lines = append(lines, lipgloss.NewStyle().Foreground(currentTheme.Muted).Render("Using "+override))
 	}
@@ -985,14 +985,14 @@ func settingsCompactView(width, height int, title, subtitle string, lines []stri
 	helpModel.SetWidth(width)
 	helpModel.Styles.ShortKey = lipgloss.NewStyle().Foreground(currentTheme.Accent)
 	helpModel.Styles.ShortDesc = lipgloss.NewStyle().Foreground(currentTheme.Muted)
-	content := []string{lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true).Render(title)}
+	content := []string{lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true).Render(vi(title))}
 	if subtitle != "" {
-		content = append(content, lipgloss.NewStyle().Foreground(currentTheme.Muted).Render(subtitle))
+		content = append(content, lipgloss.NewStyle().Foreground(currentTheme.Muted).Render(vi(subtitle)))
 	}
 	content = append(content, "")
 	content = append(content, lines...)
 	if status != "" {
-		content = append(content, "", lipgloss.NewStyle().Foreground(currentTheme.Muted).Render(status))
+		content = append(content, "", lipgloss.NewStyle().Foreground(currentTheme.Muted).Render(vi(status)))
 	}
 	content = append(content, "", helpModel.ShortHelpView(controls))
 	return fullScreenView(width, height, strings.Join(content, "\n"))

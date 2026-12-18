@@ -31,7 +31,7 @@ var versionCmd = &cobra.Command{
 	Use:   "version",
 	Short: "Show the zlib version",
 	Run: func(cmd *cobra.Command, args []string) {
-		lipgloss.Fprintf(cmd.OutOrStdout(), "%s version %s\n", rootCmd.Name(), zlib.Version)
+		lipgloss.Fprintf(cmd.OutOrStdout(), vi("%s version %s\n"), rootCmd.Name(), zlib.Version)
 	},
 }
 
@@ -74,6 +74,7 @@ func loadSessionClient() (*zlib.Client, error) {
 }
 
 func Execute() {
+	configureVietnamese(os.Getenv("VZLIB_LANG"))
 	if err := loadDotEnv(); err != nil {
 		lipgloss.Fprintln(os.Stderr, formatCLIError(err))
 		os.Exit(1)
@@ -99,9 +100,9 @@ func formatCLIError(err error) string {
 		return ""
 	}
 
-	prefix := colorRed(symbolError + " Error:")
+	prefix := colorRed(symbolError + " " + vi("Error:"))
 	if errors.Is(err, errCancelled) {
-		return colorRed(symbolError) + " Cancelled"
+		return colorRed(symbolError) + " " + vi("Cancelled")
 	}
 	var delivery *deliveryError
 	if hint := wereadErrorHint(err, wereadLoginCLI); hint != "" {
@@ -113,9 +114,9 @@ func formatCLIError(err error) string {
 	case errors.As(err, &delivery), errors.Is(err, zlib.ErrSMTPSend):
 		return prefix + " " + safeText(err.Error())
 	case errors.Is(err, errNotLoggedIn), errors.Is(err, zlib.ErrNotLoggedIn):
-		return prefix + " not logged in. Run `zlib login` first."
+		return prefix + " " + vi("not logged in. Run `zlib login` first.")
 	case errors.Is(err, zlib.ErrSessionExpired):
-		return prefix + " the saved session expired or was revoked. Run `zlib login` to sign in again."
+		return prefix + " " + vi("the saved session expired or was revoked. Run `zlib login` to sign in again.")
 	case errors.Is(err, zlib.ErrBotProtection):
 		return prefix + " " + safeText(err.Error()) + ". This mirror is behind DiamWall; run `zlib doctor` and set ZLIB_DOMAIN to a reachable domain."
 	}

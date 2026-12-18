@@ -136,7 +136,7 @@ func profileFieldBlock(field profileField, width int) string {
 	for i := range lines {
 		lines[i] = primary.Render(lines[i])
 	}
-	return muted.Render(field.label) + "\n" + strings.Join(lines, "\n")
+	return muted.Render(vi(field.label)) + "\n" + strings.Join(lines, "\n")
 }
 
 func renderProfilePage(profile zlib.UserProfile, width int) string {
@@ -147,12 +147,12 @@ func renderProfilePage(profile zlib.UserProfile, width int) string {
 	if profile.Name != "" {
 		rows = append(rows, primary.Bold(true).Render(bookCell(profile.Name)), "")
 	}
-	quotaTitle := lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true).Render("DAILY DOWNLOADS")
+	quotaTitle := lipgloss.NewStyle().Foreground(currentTheme.Accent).Bold(true).Render(vi("DAILY DOWNLOADS"))
 	if !profile.QuotaKnown {
-		rows = append(rows, profileSection("DAILY DOWNLOADS", width), muted.Render("Quota unavailable"))
+		rows = append(rows, profileSection(vi("DAILY DOWNLOADS"), width), muted.Render(vi("Quota unavailable")))
 	} else {
 		limits := profile.DownloadLimit
-		usage := primary.Bold(true).Render(fmt.Sprintf("%d / %d used", limits.DailyAmount, limits.DailyAllowed))
+		usage := primary.Bold(true).Render(fmt.Sprintf(vi("%d / %d used"), limits.DailyAmount, limits.DailyAllowed))
 		gap := width - ansi.StringWidth(quotaTitle) - ansi.StringWidth(usage)
 		if gap >= 2 {
 			rows = append(rows, quotaTitle+strings.Repeat(" ", gap)+usage)
@@ -221,7 +221,7 @@ func renderProfilePage(profile zlib.UserProfile, width int) string {
 		}
 	}
 	if len(profile.PersonalDomains) > 0 {
-		rows = append(rows, "", profileSection("PERSONAL DOMAINS", width))
+		rows = append(rows, "", profileSection(vi("PERSONAL DOMAINS"), width))
 		for _, domain := range profile.PersonalDomains {
 			for _, line := range strings.Split(ansi.Hardwrap(bookCell(domain), width, false), "\n") {
 				rows = append(rows, primary.Render(line))
